@@ -1,14 +1,19 @@
 export const siteConfig = {
   name: "Avenra Senior Residence",
   logo: { src: "/images/SVG-logo.svg", width: 904, height: 545 },
-  contactUrl: "https://ayasophiahotel.co.tz/contact-us/",
-  // Reference destinations retained until Avenra's booking/contact details are supplied.
-  bookingUrl: "https://www.swiftbook.io/inst/#home?propertyId=961NOEvcKVpdbgiVKThRzgrKYuBWnWGGb8evHgPr7wfZAFfHtlVSTg0MjI=&JDRN=Y",
+  contactUrl: "/contact",
 };
 
 export const navigationItems = [
-  { label: "Welcome", href: "/", external: false },
-  { label: "Discover", href: "/#discover", external: false },
-  { label: "Book your stay", href: siteConfig.bookingUrl, external: true },
-  { label: "Contact", href: siteConfig.contactUrl, external: true },
+  { label: "Home", href: "/", external: false },
+  { label: "About us", href: "/about", external: false },
+  { label: "Care & services", href: "/services", external: false },
+  { label: "Contact us", href: "/contact", external: false },
 ] as const;
+
+// Populate with verified Avenra contact details before publishing.
+export const contactDetails: { phone: string; email: string; address: string } = {
+  phone: "",
+  email: "",
+  address: "",
+};

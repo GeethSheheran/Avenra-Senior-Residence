@@ -22,7 +22,7 @@ export function SiteHeader({ open, scrolled, onToggle, onClose, toggleRef }: Pro
       <Link href="/" className={styles.brand} aria-label={`${siteConfig.name} home`} onClick={onClose}>
         <Image src={siteConfig.logo.src} alt={siteConfig.name} width={siteConfig.logo.width} height={siteConfig.logo.height} preload />
       </Link>
-      <ContactButton />
+      <ContactButton onClick={onClose} />
     </header>
   );
 }

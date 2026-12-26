@@ -1,12 +1,8 @@
 import { siteConfig } from "@/config/site";
-import { ArrowUpRight } from "./icons";
-import styles from "./contact-button.module.css";
+import { OutlineLink } from "./outline-button";
 
-export function ContactButton() {
+export function ContactButton({ onClick }: { onClick?: () => void }) {
   return (
-    <a className={styles.button} href={siteConfig.contactUrl} target="_blank" rel="noreferrer" aria-label="Contact Us">
-      <span className={styles.label}>Contact Us</span>
-      <span className={styles.icon}><ArrowUpRight /></span>
-    </a>
+    <OutlineLink href={siteConfig.contactUrl} onClick={onClick}>Contact Us</OutlineLink>
   );
 }

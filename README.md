@@ -22,14 +22,14 @@ src/
     page.tsx                 # Home route
   components/
     layout/                  # Shared header, full-screen navigation, site shell
-    ui/                      # Reusable contact button and icons
+    ui/                      # Reusable contact/outline buttons and icons
   config/
     site.ts                  # Brand, navigation links, contact/booking destinations
   features/
     home/
       components/            # Intro loader, hero, discovery section
       content.ts             # Homepage photo content
-      home-experience.tsx    # Home-only replay state
+      home-experience.tsx    # Home section composition
       home.module.css        # Scoped home styles and animation timeline
 public/
   images/                    # Static image assets
@@ -38,7 +38,7 @@ public/
 
 `@/*` maps to `src/*`. Add new pages as `src/app/<route>/page.tsx`; the shared header and menu are inherited automatically. Put page-specific components and CSS Modules in `src/features/<feature>/`, and genuinely reusable controls in `src/components/ui/`. Add navigation links in `src/config/site.ts` once the destination exists. Interior pages should allow space for the fixed header using `var(--header-height)`; the homepage intentionally uses a full-bleed hero.
 
-Keep fonts, tokens, resets, and reduced-motion defaults in `globals.css`. Component styling lives beside the relevant component in a CSS Module to avoid affecting future pages. The intro loader runs only on the homepage, and replay does not remount shared navigation.
+Keep fonts, tokens, resets, and reduced-motion defaults in `globals.css`. Component styling lives beside the relevant component in a CSS Module to avoid affecting future pages. The intro loader runs only on the homepage, and shared navigation persists between pages.
 
 The navigation panel slides down over the full viewport while the header remains above it. Opening locks background scrolling and makes page content inert; Tab remains within navigation, Escape closes it, and focus returns to the toggle. Closing reverses the slide before hiding the panel. Reduced-motion preferences disable transitions.
 
@@ -55,10 +55,18 @@ See the [Next.js App Router documentation](https://nextjs.org/docs/app) for fram
 
 ## Reference and animation
 
-Visual reference: [Aya Sophia Villa / Page Load Animation by AM Design Studio](https://webflow.com/made-in-webflow/website/aya-sophia-hero), [live reference](https://aya-sophia-hero.webflow.io/). Matching photos, logo, and Kapakana font are stored locally from the reference's public assets; Inter and Alata are stored locally from Google Fonts. The supplied SVG Avenra logo is used in the shared header, with Raquel for headings and navigation; reference photography and some placeholder copy remain.
+Visual reference: [Aya Sophia Villa / Page Load Animation by AM Design Studio](https://webflow.com/made-in-webflow/website/aya-sophia-hero), [live reference](https://aya-sophia-hero.webflow.io/). Matching photos, logo, and Kapakana font are stored locally from the reference's public assets; Google Sans is hosted locally from the Google Fonts repository, with its license in `public/fonts/google-sans-OFL.txt`. The supplied SVG Avenra logo is used in the shared header, with Raquel for headings and navigation; reference photography and some placeholder copy remain.
 
-The CSS timeline draws the gold ribbon, reveals four photos in sequence, fills the progress line, closes the photos, then lifts the loader at 4.8 seconds. The navigation is hidden during the loader, then becomes visible; the image-filled title and background come into focus near the end of the intro. The sequence finishes at about 10 seconds. The Replay introduction button below the hero restarts it. Reduced-motion preferences skip the intro and reveal the hero immediately.
+The CSS timeline draws the gold ribbon, reveals four photos in sequence, fills the progress line, closes the photos, then lifts the loader at 4.8 seconds. The navigation is hidden during the loader, then becomes visible; the image-filled title and background come into focus near the end of the intro. The sequence finishes at about 10 seconds. Reduced-motion preferences skip the intro and reveal the hero immediately.
 
-The navigation menu, discovery scroll link, and replay button work locally. Book your stay opens the reference hotel's existing booking portal; no authentication or booking backend is implemented in this project. The discovery gallery supplies a destination for the reference's scroll control.
+## Interior pages and navigation
 
-The header is transparent over the hero and turns white after scrolling 32 pixels or when the menu opens. The Contact Us button swaps the label and icon positions on hover/focus. Its destination is centralized in `siteConfig.contactUrl` and still uses the reference contact page until Avenra contact details are supplied.
+`src/app/(interior)/` contains `/about`, `/services`, and `/contact`, sharing a white page layout and fixed-header spacing. The route group does not affect URLs. Shared interior styles live in `src/components/sections/interior.module.css`; services reuse the existing service data and cards. Each route supplies its own metadata.
+
+Navigation uses Home, About us, Care & services, and Contact us. Contact buttons open `/contact`, and the homepage Discover more button opens `/about`. Interior headers are white from first render. The homepage introduction image collage stretches to the text column’s height on desktop and stacks on mobile.
+
+The contact page has an accessible enquiry preparation form that validates and copies the message; it does not send or store submissions. Phone, email, address, and a delivery integration are still needed before enquiries can go live. No reference-hotel booking or contact links remain.
+
+## Care and services
+
+The third home section renders all 12 supplied services from `src/features/services/content.ts`. The section and reusable card components live in `src/features/services/components/`, with styles in `services.module.css`. It uses three columns on desktop, two on tablet, and one on mobile, with sentence-case Raquel section headings and Google Sans service titles and body copy. Illustrative Unsplash photographs are hosted locally in `public/images/services/`; photographer credits and source links are recorded in `credits.json` in that folder. These are stock images, not photographs of Avenra residents or facilities. The navigation links to `/services`.

@@ -1,12 +1,27 @@
 import Image from "next/image";
-import { photographs } from "../content";
-import styles from "../home.module.css";
+import { OutlineLink } from "@/components/ui/outline-button";
+import { residenceIntroduction } from "../content";
+import styles from "./discover-section.module.css";
 
-export function DiscoverSection({ onReplay }: { onReplay: () => void }) {
+export function DiscoverSection() {
+
   return (
-<section id="discover" className={styles["discover"]} aria-labelledby="discover-title">
-        <div className={styles["discover-heading"]}><div><p className={styles["eyebrow"]}>AYA SOPHIA VILLA · GARDEN HOTEL</p><h2 id="discover-title">A little closer to nature.</h2></div><button className={styles["replay-button"]} onClick={onReplay}>Replay introduction <span aria-hidden="true">↗</span></button></div>
-        <div className={styles["discover-images"]}>{photographs.map((photo) => <figure key={photo.src}><div><Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 600px) 45vw, 23vw" /></div><figcaption>{photo.label}</figcaption></figure>)}</div>
-      </section>
+    <section id="discover" className={styles.section} aria-labelledby="discover-title">
+      <div className={styles.layout}>
+        <div className={styles.copy}>
+          <h2 id="discover-title" className="section-heading">A place to belong.<br />A life to enjoy.</h2>
+          <p className={styles.description}>{residenceIntroduction.description}</p>
+          <OutlineLink href="/about">Discover more</OutlineLink>
+        </div>
+        <div className={styles.imagery}>
+          <div className={styles.mainImage}>
+            <Image src="/images/villa.webp" alt="A white villa surrounded by green lawns and tropical trees" fill sizes="(max-width: 700px) 80vw, 44vw" />
+          </div>
+          <div className={styles.insetImage}>
+            <Image src="/images/garden.webp" alt="A peaceful garden with palm trees and poolside seating" fill sizes="(max-width: 700px) 44vw, 23vw" />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

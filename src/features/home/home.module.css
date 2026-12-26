@@ -30,18 +30,6 @@
 .intro-track span { display: block; width: 100%; height: 100%; background: var(--gold); transform-origin: left; animation: progress-fill 3.3s .2s linear both; }
 .intro-progress p { margin: 1.8vw 0 0; font-size: clamp(12px, 1.12vw, 20px); }
 
-.discover { scroll-margin-top: var(--header-height); background: var(--cream); color: var(--forest); padding: 90px 5vw; }
-.discover-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 45px; }
-.eyebrow { font-size: 11px; letter-spacing: .16em; }
-.discover h2 { font-family: Raquel, Georgia, serif; font-size: clamp(30px, 4vw, 60px); font-weight: 400; margin: 20px 0 0; }
-.replay-button { background: none; border: 0; border-bottom: 1px solid var(--gold); padding: 12px 0; font-size: 13px; white-space: nowrap; }
-.replay-button span { margin-left: 20px; }
-.discover-images { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2vw; }
-.discover-images figure { margin: 0; }
-.discover-images figure > div { position: relative; aspect-ratio: 3/4; overflow: hidden; }
-.discover-images img { object-fit: cover; transition: transform .8s var(--ease); }
-.discover-images figure:hover img { transform: scale(1.05); }
-.discover-images figcaption { font-family: Raquel, Georgia, serif; font-size: 25px; margin-top: 18px; }
 @keyframes curtain-up { to { transform: translateY(-100%); visibility: hidden; } }
 @keyframes ribbon-draw { to { stroke-dashoffset: 0; } }
 @keyframes ribbon-erase { to { stroke-dashoffset: -1; } }
@@ -70,9 +58,6 @@
   .intro-progress { top: 73%; left: 12%; width: 76%; }
   .intro-progress p { margin-top: 20px; }
   .intro-ribbon { width: 180%; left: -40%; }
-  .discover { padding: 60px 6vw; }
-  .discover-heading { align-items: start; flex-direction: column; }
-  .discover-images { grid-template-columns: repeat(2, 1fr); gap: 30px 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .intro { display: none; }

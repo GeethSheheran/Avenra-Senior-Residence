@@ -1,0 +1,23 @@
+.page { padding-top: var(--header-height); min-height: 100svh; background: white; color: var(--forest); }
+.container { max-width: 1680px; margin: auto; padding: 80px 5.5vw; }
+.intro { max-width: 880px; margin-bottom: 64px; }
+.eyebrow { color: #806d4a; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 24px; }
+.title { font-size: clamp(48px, 6vw, 88px); line-height: 1.08; font-weight: 400; margin: 0 0 28px; }
+.text { font-size: 18px; line-height: 1.85; max-width: 65ch; color: #363b40; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; }
+.photo { position: relative; min-height: 460px; height: 100%; overflow: hidden; }
+.photo img { object-fit: cover; }
+.values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 60px; }
+.value { border-top: 1px solid var(--gold); padding-top: 24px; }
+.value h3 { font-size: 30px; margin: 0 0 16px; }
+.cta { background: var(--cream); padding: 64px 5.5vw; }
+.ctaInner { max-width: 1495px; margin: auto; }
+.heading { margin: 0 0 28px; line-height: 1.15; overflow-wrap: break-word; }
+.form { display: grid; gap: 24px; border: 1px solid #bfa77a70; padding: clamp(24px, 4vw, 56px); }
+.form label { display: grid; gap: 10px; font-size: 15px; }
+.form input, .form select, .form textarea { width: 100%; min-width: 0; border: 0; border-bottom: 1px solid #172a4240; padding: 12px 0; background: white; color: var(--forest); font: inherit; border-radius: 0; }
+.form textarea { resize: vertical; }
+.form :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.form button { justify-self: start; }
+.note { font-size: 14px; line-height: 1.6; color: #58616b; margin: 0; }
+@media(max-width: 700px) { .container { padding: 52px 7vw; } .split, .values { grid-template-columns: 1fr; gap: 32px; } .photo { min-height: 340px; } .intro { margin-bottom: 36px; } .text { font-size: 16px; } .cta { padding: 48px 7vw; } }

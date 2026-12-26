@@ -1,0 +1,8 @@
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8%; align-items: start; }
+.details { margin: 48px 0 0; }
+.detail { padding: 24px 0; border-top: 1px solid #bfa77a70; }
+.detail dt { font-size: 14px; color: #806d4a; margin-bottom: 12px; }
+.detail dd { margin: 0; font-size: 20px; line-height: 1.6; overflow-wrap: anywhere; }
+.detail a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.pending { color: #687078; font-size: 16px; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; gap: 40px; } .details { margin-top: 32px; } }

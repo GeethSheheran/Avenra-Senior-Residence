@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { SiteHeader } from "./site-header";
 import { NavigationPanel } from "./navigation-panel";
 
@@ -12,6 +13,7 @@ const getScrolled = () => window.scrollY > 32;
 const getServerScrolled = () => false;
 
 export function SiteShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const scrolled = useSyncExternalStore(subscribeToScroll, getScrolled, getServerScrolled);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -49,7 +51,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
   return (
     <div ref={shellRef} onKeyDown={handleKeyDown} role={open ? "dialog" : undefined} aria-modal={open || undefined} aria-label={open ? "Site navigation" : undefined}>
-      <SiteHeader open={open} scrolled={scrolled} onToggle={() => setOpen((value) => !value)} onClose={closeMenu} toggleRef={toggleRef} />
+      <SiteHeader open={open} scrolled={scrolled || pathname !== "/"} onToggle={() => setOpen((value) => !value)} onClose={closeMenu} toggleRef={toggleRef} />
       <NavigationPanel open={open} onClose={closeMenu} />
       <div inert={open}>{children}</div>
     </div>
