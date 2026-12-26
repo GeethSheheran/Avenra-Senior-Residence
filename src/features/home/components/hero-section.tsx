@@ -1,20 +1,13 @@
 import { ArrowDown } from "@/components/ui/icons";
 import { heroIntroduction } from "../content";
+import { HeroVideo } from "./hero-video";
 import styles from "../home.module.css";
 
 export function HeroSection() {
   return (
 <section className={styles["hero"]} aria-label="Avenra Senior Residence">
           <div className={styles["hero-background"]}>
-            <video
-              src="/images/Architectural_walkthrough_video_…_c6ec1a99.mp4"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              aria-hidden="true"
-            />
+            <HeroVideo />
           </div>
           <div className={styles["hero-shade"]} />
 
