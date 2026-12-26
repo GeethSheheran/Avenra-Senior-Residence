@@ -1,10 +1,14 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { photographs } from "../content";
 import styles from "../home.module.css";
 
 export function IntroLoader() {
+  const [active, setActive] = useState(true);
   return (
-<div className={styles["intro"]} aria-hidden="true">
+<div className={styles["intro"]} aria-hidden="true" data-intro-active={active} onAnimationEnd={(event) => { if (event.target === event.currentTarget) setActive(false); }}>
           <svg className={styles["intro-ribbon"]} viewBox="0 0 1720 1000" preserveAspectRatio="none" fill="none">
             <path pathLength="1" d="M-50 325C270 485 640 545 934 545C1110 545 1218 504 1170 416C1147 374 1067 358 1005 349C948 340 914 355 910 383C889 474 1244 505 1770 488" />
           </svg>

@@ -22,9 +22,9 @@ src/
     page.tsx                 # Home route
   components/
     layout/                  # Shared header, full-screen navigation, site shell
-    ui/                      # Reusable booking button and icons
+    ui/                      # Reusable contact button and icons
   config/
-    site.ts                  # Brand, navigation links, booking destination
+    site.ts                  # Brand, navigation links, contact/booking destinations
   features/
     home/
       components/            # Intro loader, hero, discovery section
@@ -55,8 +55,10 @@ See the [Next.js App Router documentation](https://nextjs.org/docs/app) for fram
 
 ## Reference and animation
 
-Visual reference: [Aya Sophia Villa / Page Load Animation by AM Design Studio](https://webflow.com/made-in-webflow/website/aya-sophia-hero), [live reference](https://aya-sophia-hero.webflow.io/). Matching photos, logo, and Kapakana font are stored locally from the reference's public assets; Inter and Alata are stored locally from Google Fonts. The supplied Avenra logo is used in the shared header; reference photography and some placeholder copy remain.
+Visual reference: [Aya Sophia Villa / Page Load Animation by AM Design Studio](https://webflow.com/made-in-webflow/website/aya-sophia-hero), [live reference](https://aya-sophia-hero.webflow.io/). Matching photos, logo, and Kapakana font are stored locally from the reference's public assets; Inter and Alata are stored locally from Google Fonts. The supplied SVG Avenra logo is used in the shared header, with Raquel for headings and navigation; reference photography and some placeholder copy remain.
 
-The CSS timeline draws the gold ribbon, reveals four photos in sequence, fills the progress line, closes the photos, then lifts the loader at 4.8 seconds. The navigation stays visible; the image-filled title and background come into focus near the end of the intro. The sequence finishes at about 10 seconds. The Replay introduction button below the hero restarts it. Reduced-motion preferences skip the intro and reveal the hero immediately.
+The CSS timeline draws the gold ribbon, reveals four photos in sequence, fills the progress line, closes the photos, then lifts the loader at 4.8 seconds. The navigation is hidden during the loader, then becomes visible; the image-filled title and background come into focus near the end of the intro. The sequence finishes at about 10 seconds. The Replay introduction button below the hero restarts it. Reduced-motion preferences skip the intro and reveal the hero immediately.
 
 The navigation menu, discovery scroll link, and replay button work locally. Book your stay opens the reference hotel's existing booking portal; no authentication or booking backend is implemented in this project. The discovery gallery supplies a destination for the reference's scroll control.
+
+The header is transparent over the hero and turns white after scrolling 32 pixels or when the menu opens. The Contact Us button swaps the label and icon positions on hover/focus. Its destination is centralized in `siteConfig.contactUrl` and still uses the reference contact page until Avenra contact details are supplied.

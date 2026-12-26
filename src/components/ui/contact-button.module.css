@@ -1,0 +1,23 @@
+.button {
+  --icon-size: 32px; --inset: 9px; --gap: 14px;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 52px;
+  padding: 9px calc(var(--icon-size) + var(--inset) + var(--gap)) 9px 22px;
+  border: .5px solid currentColor; border-radius: 100px; background: #ffffff12;
+  font-family: Raquel, Georgia, serif; font-size: 16px; line-height: 1; white-space: nowrap;
+  transition: background .45s, color .45s, border-color .45s;
+}
+.label { display: block; position: relative; top: .06em; transition: transform .5s var(--ease); }
+.icon {
+  position: absolute; right: var(--inset); top: calc(50% - var(--icon-size) / 2);
+  width: var(--icon-size); height: var(--icon-size); display: grid; place-items: center;
+  border-radius: 50%; background: var(--gold);
+  transition: right .5s var(--ease), background .45s;
+}
+.icon svg { width: 16px; height: 16px; }
+.button:is(:hover, :focus-visible) { background: #fff; color: var(--forest); border-color: var(--forest); }
+.button:is(:hover, :focus-visible) .icon { right: calc(100% - var(--inset) - var(--icon-size)); }
+.button:is(:hover, :focus-visible) .label { transform: translateX(calc(var(--icon-size) + var(--gap))); }
+@media (max-width: 700px) {
+  .button { --icon-size: 26px; --gap: 8px; --inset: 7px; padding: 8px calc(var(--icon-size) + var(--inset) + var(--gap)) 8px 12px; font-size: 12px; min-height: 44px; }
+  .icon svg { width: 14px; height: 14px; }
+}
