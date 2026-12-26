@@ -1,0 +1,21 @@
+import Image from "next/image";
+import { photographs } from "../content";
+import styles from "../home.module.css";
+
+export function IntroLoader() {
+  return (
+<div className={styles["intro"]} aria-hidden="true">
+          <svg className={styles["intro-ribbon"]} viewBox="0 0 1720 1000" preserveAspectRatio="none" fill="none">
+            <path pathLength="1" d="M-50 325C270 485 640 545 934 545C1110 545 1218 504 1170 416C1147 374 1067 358 1005 349C948 340 914 355 910 383C889 474 1244 505 1770 488" />
+          </svg>
+          <div className={styles["intro-images"]}>
+            {photographs.map((photo, index) => (
+              <div className={`${styles["intro-image"]} ${styles[`intro-image-${index + 1}`]}`} key={photo.src}>
+                <Image src={photo.src} alt="" fill sizes="(max-width: 600px) 23vw, 17vw" preload unoptimized />
+              </div>
+            ))}
+          </div>
+          <div className={styles["intro-progress"]}><div className={styles["intro-track"]}><span /></div><p>LOADING...</p></div>
+        </div>
+  );
+}
