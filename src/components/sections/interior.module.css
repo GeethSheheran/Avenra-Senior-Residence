@@ -1,9 +1,9 @@
 .page { padding-top: var(--header-height); min-height: 100svh; background: white; color: var(--forest); }
 .container { max-width: 1680px; margin: auto; padding: 80px 5.5vw; }
 .intro { max-width: 880px; margin-bottom: 64px; }
-.eyebrow { color: #806d4a; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 24px; }
-.title { font-size: clamp(48px, 6vw, 88px); line-height: 1.08; font-weight: 400; margin: 0 0 28px; }
-.text { font-size: 18px; line-height: 1.85; max-width: 65ch; color: #363b40; }
+.eyebrow { letter-spacing: .14em; text-transform: uppercase; margin: 0 0 24px; }
+.title { font-size: clamp(48px, 6vw, 88px); line-height: 1.08; font-weight: 300; margin: 0 0 28px; }
+.text { max-width: 65ch; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; }
 .photo { position: relative; min-height: 460px; height: 100%; overflow: hidden; }
 .photo img { object-fit: cover; }
@@ -19,5 +19,5 @@
 .form textarea { resize: vertical; }
 .form :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 .form button { justify-self: start; }
-.note { font-size: 14px; line-height: 1.6; color: #58616b; margin: 0; }
-@media(max-width: 700px) { .container { padding: 52px 7vw; } .split, .values { grid-template-columns: 1fr; gap: 32px; } .photo { min-height: 340px; } .intro { margin-bottom: 36px; } .text { font-size: 16px; } .cta { padding: 48px 7vw; } }
+.note { margin: 0; }
+@media(max-width: 700px) { .container { padding: 52px 7vw; } .split, .values { grid-template-columns: 1fr; gap: 32px; } .photo { min-height: 340px; } .intro { margin-bottom: 36px; } .cta { padding: 48px 7vw; } }

@@ -6,9 +6,9 @@
 .hero-title { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; animation: title-focus 1.8s 8.25s var(--ease) both; }
 .hero-title h1 { position: relative; margin: -2vw 0 0; font-weight: 400; line-height: 1; }
 .title-aya { display: block; padding: 0vw; font-family: Raquel, sans-serif; font-size: 20vw; color: transparent; background: white 0 0 / 120% 100%; background-clip: text; -webkit-background-clip: text; animation: title-slide 2s 8.25s var(--ease) both; }
-.title-sophia { font-family: Kapakana, Georgia, serif; font-size: 11vw; white-space: nowrap; font-weight: 400; position: absolute; bottom: -14%; left: 50%; transform: translateX(-50%); color: white; }
+  .title-sophia { font-family: Kapakana, Georgia, serif; font-size: 11vw; white-space: nowrap; font-weight: 400; position: absolute; bottom: -14%; left: 50%; transform: translateX(-50%); color: white; }
 .hero-footer { position: absolute; bottom: 5.8vh; left: 3.78vw; right: 3.78vw; display: flex; justify-content: space-between; align-items: center; font-size: clamp(12px, 1.4vw, 25px); animation: footer-enter 1.5s 7.1s var(--ease) both; }
-.hero-footer p { max-width: 25.5vw; margin: 0; text-transform: uppercase; line-height: 1.35; }
+  .hero-footer p { color: white; max-width: 25.5vw; margin: 0; text-transform: uppercase; }
 .scroll-link { display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: .06em; }
 .arrow-circle { border: 1px solid #ffffff66; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; transition: background .25s; }
 .arrow-circle svg { width: 20px; transition: transform .25s; }
@@ -28,7 +28,7 @@
 .intro-progress { position: absolute; top: 78.2%; left: 21.15%; width: 57.9%; text-align: center; animation: progress-enter .6s .2s both, progress-exit .6s 3.65s forwards; }
 .intro-track { width: 100%; height: 2px; background: #0003; overflow: hidden; border-radius: 5px; }
 .intro-track span { display: block; width: 100%; height: 100%; background: var(--gold); transform-origin: left; animation: progress-fill 3.3s .2s linear both; }
-.intro-progress p { margin: 1.8vw 0 0; font-size: clamp(12px, 1.12vw, 20px); }
+  .intro-progress p { margin: 1.8vw 0 0; }
 
 @keyframes curtain-up { to { transform: translateY(-100%); visibility: hidden; } }
 @keyframes ribbon-draw { to { stroke-dashoffset: 0; } }
@@ -50,7 +50,7 @@
   .title-aya { font-size: 23vw; }
   .title-sophia { font-size: 12vw; }
   .hero-footer { left: 6vw; right: 6vw; bottom: 5vh; flex-direction: column-reverse; gap: 28px; text-align: center; font-size: 12px; }
-  .hero-footer p { max-width: 310px; line-height: 1.55; }
+  .hero-footer p { max-width: 310px; }
   .scroll-link { gap: 14px; }
   .arrow-circle { width: 44px; height: 44px; }
   .arrow-circle svg { width: 20px; }

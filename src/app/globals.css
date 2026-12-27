@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
-@font-face { font-family: 'Google Sans'; src: url('/fonts/google-sans.ttf') format('truetype'); font-style: normal; font-weight: 400 700; font-display: swap; }
+/* Local faces work when installed; add licensed webfont sources for all visitors. */
+@font-face { font-family: proxima-nova; src: local('Proxima Nova Light'), local('ProximaNova-Light'); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: proxima-nova; src: local('Proxima Nova Regular'), local('ProximaNova-Regular'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: proxima-nova; src: local('Proxima Nova Semibold'), local('ProximaNova-Semibold'); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: proxima-nova; src: local('Proxima Nova Bold'), local('ProximaNova-Bold'); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: Isidora; src: local('Isidora Light'), local('Isidora-Light'); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: Kapakana; src: url('/fonts/kapakana.ttf') format('truetype'); font-style: normal; font-weight: 300 400; font-display: swap; }
 @font-face { font-family: Raquel; src: url('/fonts/Raquel.ttf') format('truetype'); font-weight: 400; font-display: swap; }
-@font-face { font-family: Alata; src: url('/fonts/alata.ttf') format('truetype'); font-weight: 400; font-display: swap; }
-@font-face { font-family: Kapakana; src: url('/fonts/kapakana.ttf') format('truetype'); font-weight: 300 400; font-display: swap; }
 
-:root { --font-body: 'Google Sans', Arial, sans-serif; --header-height: 96px; --forest: #172A42; --gold: #BFA77A; --cream: #f6f3ed; --ease: cubic-bezier(.22, 1, .36, 1); }
+:root { --font-body: proxima-nova, sans-serif; --font-heading: Isidora, sans-serif; --header-height: 96px; --forest: #172A42; --gold: #BFA77A; --cream: #f6f3ed; --ease: cubic-bezier(.22, 1, .36, 1); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; color: white; background: var(--forest); font-family: var(--font-body); }
+input, textarea, select { font-family: var(--font-body); }
+p { font-family: var(--font-body); font-size: 15px; font-style: normal; font-weight: 300; font-variant: normal; line-height: 26px; color: #000; background-color: transparent; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; font-family: var(--font-body); cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 7px; }
 button { color: inherit; }
 
-h1, h2, h3, h4, h5, h6 { font-family: Raquel, Georgia, serif; font-weight: 400; }
-.section-heading { font-family: Raquel, Georgia, serif; font-size: 58.128px; font-style: normal; font-weight: 400; font-variant: normal; color: rgb(23, 42, 66); letter-spacing: normal; text-transform: none; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-style: normal; font-weight: 300; font-variant: normal; }
+:is(h1, h2, h3, h4, h5, h6) button { font-family: inherit; font-weight: inherit; }
+.section-heading { font-family: var(--font-heading); font-size: 58.128px; font-style: normal; font-weight: 300; font-variant: normal; color: rgb(23, 42, 66); letter-spacing: normal; text-transform: none; }
 body:has([data-intro-active="true"]) [data-site-header] { opacity: 0; visibility: hidden; pointer-events: none; }
 
-.eyebrow { font-size: 11px; letter-spacing: .16em; }
-@media (max-width: 700px) { :root { --font-body: 'Google Sans', Arial, sans-serif; --header-height: 80px; } }
+.eyebrow { letter-spacing: .16em; }
+@media (max-width: 700px) { :root { --header-height: 80px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   body:has([data-intro-active="true"]) [data-site-header] { opacity: 1; visibility: visible; pointer-events: auto; }
