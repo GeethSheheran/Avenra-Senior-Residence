@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { SiteShell } from "@/components/layout/site-shell";
+import { SiteFooter } from "@/components/layout/site-footer";
 
 export const metadata: Metadata = {
   title: "Avenra Senior Residence",
@@ -12,7 +13,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body><SiteShell>{children}</SiteShell></body>
+      <body><SiteShell>{children}<SiteFooter /></SiteShell></body>
     </html>
   );
 }
