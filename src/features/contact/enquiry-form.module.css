@@ -1,11 +1,10 @@
 .form { gap: 24px; align-content: start; }
-.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.row { display: grid; grid-template-columns: 1fr; gap: 24px; }
 .row label { min-width: 0; }
 .form textarea { min-height: 100px; }
 .whatsapp { gap: 10px; }
 .whatsapp svg { width: 22px; height: 22px; }
 
-@media (max-width: 600px) { .row { grid-template-columns: 1fr; gap: 24px; } }
 
 .selectField { display: grid; gap: 10px; position: relative; font-size: 15px; }
 .form .selectTrigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border: 0; border-bottom: 1px solid rgb(23 42 66 / 25%); background: transparent; color: var(--forest); text-align: left; font: inherit; }

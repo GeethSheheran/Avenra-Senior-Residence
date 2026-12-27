@@ -58,10 +58,6 @@ export function SiteFooter() {
       <div className={styles.scene}>
         <FooterVideo />
       </div>
-      <div className={styles.bottom}>
-        <p>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
-        <span>Care. Connection. Belonging.</span>
-      </div>
     </footer>
   );
 }
