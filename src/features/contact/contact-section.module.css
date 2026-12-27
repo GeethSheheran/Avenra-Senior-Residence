@@ -1,0 +1,26 @@
+.section { padding: clamp(64px, 7vw, 112px) 5.5vw; background: var(--cream); color: var(--forest); scroll-margin-top: var(--header-height); }
+.layout { max-width: 1680px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: 8%; align-items: stretch; }
+.introduction { display: flex; flex-direction: column; }
+.introduction h2 { margin: 0 0 28px; font-size: clamp(36px, 4vw, 58px); line-height: 1.2; text-wrap: balance; }
+.details { display: grid; margin: 0 0 32px; border-top: 1px solid rgb(23 42 66 / 18%); }
+.contactRow { position: relative; padding: 20px 36px 20px 0; border-bottom: 1px solid rgb(23 42 66 / 18%); transition: background .25s var(--ease); }
+.contactRow:hover { background: rgb(191 167 122 / 10%); }
+.details dt { margin-bottom: 6px; font-size: 12px; letter-spacing: .04em; color: #806d4a; }
+.details dd { margin: 0; font-size: 17px; font-weight: 300; line-height: 1.6; overflow-wrap: anywhere; }
+.details a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.details a::after { content: ""; position: absolute; inset: 0; }
+.details a svg { position: absolute; right: 4px; top: calc(50% - 10px); width: 20px; height: 20px; color: #806d4a; transition: transform .25s var(--ease); }
+.contactRow:hover svg { transform: translate(2px, -2px); }
+.contactRow:focus-within { outline: 2px solid var(--gold); outline-offset: 4px; }
+.details a:focus-visible { outline: none; }
+.location { position: relative; min-height: 170px; flex: 1; overflow: hidden; }
+.location iframe { display: block; width: 100%; height: 100%; min-height: 220px; border: 0; filter: grayscale(1); transition: filter .6s var(--ease); }
+.location:hover iframe, .location:focus-within iframe { filter: grayscale(0); }
+.mapCaption { position: absolute; bottom: 8px; left: 8px; padding: 5px 8px; background: white; color: var(--forest); font-size: 11px; pointer-events: none; }
+.support { margin: 0 0 28px; max-width: 470px; }
+.form { min-width: 0; background: white; border-color: rgb(191 167 122 / 35%); border-radius: 22px 0 22px 0; }
+@media (max-width: 800px) {
+  .section { padding: 56px 7vw; }
+  .layout { grid-template-columns: 1fr; gap: 28px; }
+  .location { min-height: 220px; }
+}

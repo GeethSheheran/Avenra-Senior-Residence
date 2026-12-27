@@ -12,8 +12,10 @@ export const navigationItems = [
 ] as const;
 
 // Populate with verified Avenra contact details before publishing.
-export const contactDetails: { phone: string; email: string; address: string } = {
+export const contactDetails: { phone: string; whatsapp: string; email: string; address: string; mapUrl: string } = {
   phone: "",
+  whatsapp: "",
   email: "",
   address: "",
+  mapUrl: "",
 };

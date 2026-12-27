@@ -28,7 +28,7 @@
 .intro-progress { position: absolute; top: 78.2%; left: 21.15%; width: 57.9%; text-align: center; animation: progress-enter .6s .2s both, progress-exit .6s 3.65s forwards; }
 .intro-track { width: 100%; height: 2px; background: #0003; overflow: hidden; border-radius: 5px; }
 .intro-track span { display: block; width: 100%; height: 100%; background: var(--gold); transform-origin: left; animation: progress-fill 3.3s .2s linear both; }
-  .intro-progress p { margin: 1.8vw 0 0; }
+  .intro-progress p { margin: 1.8vw 0 0; color: white; font-variant-numeric: tabular-nums; }
 
 @keyframes curtain-up { to { transform: translateY(-100%); visibility: hidden; } }
 @keyframes ribbon-draw { to { stroke-dashoffset: 0; } }

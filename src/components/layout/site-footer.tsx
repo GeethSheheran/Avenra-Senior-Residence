@@ -3,6 +3,8 @@ import Link from "next/link";
 import { OutlineLink } from "@/components/ui/outline-button";
 import { navigationItems, siteConfig } from "@/config/site";
 import { careServices } from "@/features/services/content";
+import { FooterSocials } from "./footer-socials";
+import { FooterVideo } from "./footer-video";
 import styles from "./site-footer.module.css";
 
 const footerGroups = [
@@ -29,8 +31,9 @@ export function SiteFooter() {
       <div className={styles.content}>
         <div className={styles.identity}>
           <Link href="/" className={styles.brand} aria-label={`${siteConfig.name} home`}>
-            <Image src={siteConfig.logo.src} alt={siteConfig.name} width={siteConfig.logo.width} height={siteConfig.logo.height} />
+            <Image src="/images/footerSVG.svg" alt={siteConfig.name} width={siteConfig.logo.width} height={siteConfig.logo.height} />
           </Link>
+          <FooterSocials />
         </div>
         <div className={styles.details}>
           <section className={styles.invitation} aria-labelledby="footer-invitation">
@@ -53,14 +56,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className={styles.scene}>
-        <Image
-          src="/images/avenra-footer-residence.webp"
-          alt="Illustration of the Avenra residence surrounded by tropical gardens, with a white passenger van and seniors enjoying the grounds."
-          width={1536}
-          height={1024}
-          sizes="100vw"
-          className={styles.sceneImage}
-        />
+        <FooterVideo />
       </div>
       <div className={styles.bottom}>
         <p>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>

@@ -1,12 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { photographs } from "../content";
 import styles from "../home.module.css";
 
 export function IntroLoader() {
   const [active, setActive] = useState(true);
+  const [progress, setProgress] = useState(0);
+  const progressRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame: number;
+    function updateProgress() {
+      const animation = progressRef.current?.getAnimations()[0];
+      const fraction = animation?.effect?.getComputedTiming().progress ?? 0;
+      setProgress(Math.round(fraction * 100));
+      if (fraction < 1) frame = requestAnimationFrame(updateProgress);
+    }
+    frame = requestAnimationFrame(updateProgress);
+    return () => cancelAnimationFrame(frame);
+  }, []);
   return (
 <div className={styles["intro"]} aria-hidden="true" data-intro-active={active} onAnimationEnd={(event) => { if (event.target === event.currentTarget) setActive(false); }}>
           <svg className={styles["intro-ribbon"]} viewBox="0 0 1720 1000" preserveAspectRatio="none" fill="none">
@@ -19,7 +34,7 @@ export function IntroLoader() {
               </div>
             ))}
           </div>
-          <div className={styles["intro-progress"]}><div className={styles["intro-track"]}><span /></div><p>LOADING...</p></div>
+          <div className={styles["intro-progress"]}><div className={styles["intro-track"]}><span ref={progressRef} /></div><p>{progress}%</p></div>
         </div>
   );
 }
