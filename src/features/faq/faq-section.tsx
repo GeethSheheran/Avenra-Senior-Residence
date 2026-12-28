@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { OutlineLink } from "@/components/ui/outline-button";
-import { ChatDemo } from "./chat-demo";
+import Image from "next/image";
 import { faqs } from "./content";
 import styles from "./faq.module.css";
 
 export function FaqSection() {
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState(0);
 
   return (
     <section id="questions" className={styles.section} aria-labelledby="faq-heading">
@@ -21,7 +20,7 @@ export function FaqSection() {
               {faqs.map((faq, index) => (
                 <article className={styles.faq} key={faq.question} data-open={open === index}>
                   <h3>
-                    <button type="button" id={`faq-question-${index}`} aria-expanded={open === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpen(open === index ? null : index)}>
+                    <button type="button" id={`faq-question-${index}`} aria-expanded={open === index} aria-controls={`faq-answer-${index}`} aria-disabled={open === index} onClick={() => setOpen(index)}>
                       {faq.question}<span aria-hidden="true">{open === index ? "−" : "+"}</span>
                     </button>
                   </h3>
@@ -31,11 +30,20 @@ export function FaqSection() {
                 </article>
               ))}
             </div>
-            <div className={styles.contact}>
-              <OutlineLink href="/contact">Contact our team</OutlineLink>
-            </div>
           </div>
-          <ChatDemo />
+          <div className={styles.photo}>
+            {faqs.map((faq, index) => (
+              <Image
+                key={faq.image}
+                src={faq.image}
+                alt={open === index ? faq.imageAlt : ""}
+                aria-hidden={open !== index}
+                data-active={open === index}
+                fill
+                sizes="(max-width: 800px) 86vw, (min-width: 1900px) 740px, 42vw"
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -15,7 +15,7 @@
 .toggle[aria-expanded="true"] span:last-child { transform: translateY(-5px) rotate(-45deg); }
 .brand { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 132px; display: flex; align-items: center; }
 .brand img { display: block; width: 100%; height: auto; max-height: 60px; object-fit: contain; filter: brightness(0) invert(1); transition: filter .4s; }
-.header[data-menu-open="true"] .brand img, .header[data-scrolled="true"] .brand img { filter: brightness(0); }
+.header[data-menu-open="true"] .brand img, .header[data-scrolled="true"] .brand img { filter: none; }
 .panel {
   position: fixed; inset: 0; z-index: 40; height: 100dvh; overflow-y: auto;
   color: var(--forest); background: #fff; padding: calc(var(--header-height) + 5vh) 10vw 5vh;

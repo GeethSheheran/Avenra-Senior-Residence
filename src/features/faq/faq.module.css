@@ -12,7 +12,10 @@
 .answerInner { min-height: 0; overflow: hidden; }
 .faq[data-open="true"] .answer { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
 .faq p { margin: 0 36px 26px 0; }
-.contact { padding-top: 30px; }
+.photo { position: relative; height: clamp(540px, 46vw, 740px); align-self: start; overflow: hidden; border-radius: 22px 0 22px 0; background: var(--cream); }
+.photo img { object-fit: cover; object-position: center; opacity: 0; transition: opacity .6s var(--ease); }
+.photo img[data-active="true"] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .photo img, .answer { transition: none; } }
 .chat { position: relative; display: flex; flex-direction: column; contain: size; min-height: 540px; overflow: hidden; border: 1px solid rgb(23 42 66 / 12%); border-radius: 22px 0 22px 0; background: var(--cream); }
 .chatHeader { display: flex; align-items: center; justify-content: flex-start; gap: 14px; padding: 22px 26px; background: white; border-bottom: 1px solid rgb(23 42 66 / 8%); flex-shrink: 0; }
 .chatHeader h3 { margin: 0; font-family: var(--font-heading); font-size: 18px; }
@@ -42,6 +45,7 @@
  .section { padding: 56px 7vw; }
  .heading { margin-bottom: 36px; }
  .layout { grid-template-columns: 1fr; gap: 40px; }
+ .photo { height: auto; aspect-ratio: 4 / 5; max-height: 560px; }
  .chat { height: 560px; min-height: 360px; max-height: 80svh; }
  .faq h3 button { padding: 22px 0; }
 
