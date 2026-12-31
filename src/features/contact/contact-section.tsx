@@ -3,7 +3,7 @@ import { contactDetails } from "@/config/site";
 import { ArrowUpRight } from "@/components/ui/icons";
 import styles from "./contact-section.module.css";
 
-export function ContactSection() {
+export function ContactSection({ headingLevel: Heading = "h2", background = "cream", idPrefix = "contact-section" }: { headingLevel?: "h1" | "h2"; background?: "cream" | "white"; idPrefix?: string }) {
   const phone = contactDetails.phone || "+94 00 000 0000";
   const email = contactDetails.email || "hello@avenra.example";
   const address = contactDetails.address || "123 Example Lane, Colombo, Sri Lanka";
@@ -14,10 +14,10 @@ export function ContactSection() {
     { label: "Visit us", value: address, href: mapUrl, external: true },
   ];
   return (
-    <section id="contact" className={styles.section} aria-labelledby="contact-section-title">
+    <section id={idPrefix === "contact-section" ? "contact" : `${idPrefix}-section`} className={styles.section} data-background={background} aria-labelledby={`${idPrefix}-title`}>
       <div className={styles.layout}>
         <div className={styles.introduction}>
-          <h2 id="contact-section-title">We’re here to help.</h2>
+          <Heading id={`${idPrefix}-title`}>We’re here to help.</Heading>
           {/* <p className={styles.support}>Have a question about care, daily life, or arranging a visit? Our team is here to help you and your family.</p> */}
           <dl className={styles.details}>
             {contacts.map((contact) => (

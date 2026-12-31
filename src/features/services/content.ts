@@ -6,7 +6,7 @@ export type CareService = {
 };
 
 // Illustrative Unsplash photography; sources are in public/images/services/credits.json.
-export const careServices: CareService[] = [
+export const careServices = [
   {
     id: "residential-care",
     title: "Long-term care",
@@ -79,4 +79,7 @@ export const careServices: CareService[] = [
     description: "Comfortable living spaces, regular housekeeping, laundry services and a clean, welcoming environment.",
     image: "/images/services/bedroom.jpg",
   },
-];
+] as const satisfies readonly CareService[];
+
+export type ServiceId = (typeof careServices)[number]["id"];
+export const serviceHref = (id: string) => `/services/${id}`;

@@ -1,4 +1,4 @@
-import { IntroLoader } from "./components/intro-loader";
+import { HomeEntrance } from "./components/home-entrance";
 import { HeroSection } from "./components/hero-section";
 import { DiscoverSection } from "./components/discover-section";
 import { ServicesSection } from "@/features/services/components/services-section";
@@ -9,8 +9,7 @@ import { GallerySection } from "@/features/gallery/gallery-section";
 export default function HomeExperience() {
   return (
     <main id="main-content">
-      <IntroLoader />
-      <HeroSection />
+      <HomeEntrance><HeroSection /></HomeEntrance>
       <DiscoverSection />
       <ServicesSection />
       <GallerySection />

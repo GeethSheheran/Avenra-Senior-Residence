@@ -1,0 +1,5 @@
+.icon { display: none; }
+@media (max-width: 800px) {
+  .label { display: none; }
+  .icon { display: block; width: 30px; height: 30px; flex-shrink: 0; }
+}

@@ -9,7 +9,7 @@
 @font-face { font-family: Kapakana; src: url('/fonts/kapakana.ttf') format('truetype'); font-style: normal; font-weight: 300 400; font-display: swap; }
 @font-face { font-family: Raquel; src: url('/fonts/Raquel.ttf') format('truetype'); font-weight: 400; font-display: swap; }
 
-:root { --font-body: proxima-nova, sans-serif; --font-heading: Isidora, sans-serif; --header-height: 96px; --forest: #172A42; --gold: #BFA77A; --cream: #f6f3ed; --ease: cubic-bezier(.22, 1, .36, 1); }
+:root { --section-heading-size: 58.128px; --section-heading-leading: 1.15; --font-body: proxima-nova, sans-serif; --font-heading: Isidora, sans-serif; --header-height: 96px; --forest: #172A42; --gold: #BFA77A; --cream: #f6f3ed; --ease: cubic-bezier(.22, 1, .36, 1); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; color: white; background: var(--forest); font-family: var(--font-body); }
@@ -23,7 +23,7 @@ button { color: inherit; }
 
 h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-style: normal; font-weight: 300; font-variant: normal; }
 :is(h1, h2, h3, h4, h5, h6) button { font-family: inherit; font-weight: inherit; }
-.section-heading { font-family: var(--font-heading); font-size: 58.128px; font-style: normal; font-weight: 300; font-variant: normal; color: rgb(23, 42, 66); letter-spacing: normal; text-transform: none; }
+.section-heading { font-family: var(--font-heading); font-size: var(--section-heading-size); line-height: var(--section-heading-leading); font-style: normal; font-weight: 300; font-variant: normal; color: rgb(23, 42, 66); letter-spacing: normal; text-transform: none; }
 body:has([data-intro-active="true"]) [data-site-header] { opacity: 0; visibility: hidden; pointer-events: none; }
 
 .eyebrow { letter-spacing: .16em; }
@@ -33,3 +33,7 @@ body:has([data-intro-active="true"]) [data-site-header] { opacity: 0; visibility
   body:has([data-intro-active="true"]) [data-site-header] { opacity: 1; visibility: visible; pointer-events: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
 }
+
+@media (max-width: 800px) { :root { --section-heading-size: 38px; } }
+
+@media (max-width: 800px) { .section-heading { text-align: center; } }

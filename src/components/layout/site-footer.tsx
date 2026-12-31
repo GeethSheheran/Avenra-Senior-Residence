@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { OutlineLink } from "@/components/ui/outline-button";
 import { navigationItems, siteConfig } from "@/config/site";
-import { careServices } from "@/features/services/content";
+import { careServices, serviceHref } from "@/features/services/content";
 import { FooterSocials } from "./footer-socials";
 import { FooterVideo } from "./footer-video";
 import styles from "./site-footer.module.css";
@@ -11,16 +11,16 @@ const footerGroups = [
   { title: "Avenra", links: navigationItems },
   {
     title: "Care & support",
-    links: careServices.slice(0, 4).map((service) => ({
+    links: careServices.slice(0, 8).map((service) => ({
       label: service.title,
-      href: `/services#${service.id}`,
+      href: serviceHref(service.id),
     })),
   },
   {
     title: "Everyday living",
     links: careServices.slice(8).map((service) => ({
       label: service.title,
-      href: `/services#${service.id}`,
+      href: serviceHref(service.id),
     })),
   },
 ];

@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { OutlineLink } from "@/components/ui/outline-button";
 import { residenceIntroduction } from "@/features/home/content";
 import styles from "@/components/sections/interior.module.css";
 
-export const metadata: Metadata = { title: "About us | Avenra Senior Residence", description: "Our approach to senior living: dignity, connection, and a place to feel at home." };
+export const metadata = pageMetadata("About Avenra", "Our approach to senior living: dignity, connection, and a place to feel at home.", "/about");
 
 export default function AboutPage() {
   return <>

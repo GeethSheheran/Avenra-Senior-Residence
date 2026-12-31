@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { ContactDialog } from "@/features/contact/contact-dialog";
 import { SiteHeader } from "./site-header";
 import { NavigationPanel } from "./navigation-panel";
 
@@ -50,10 +51,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
   }
 
   return (
+    <ContactDialog onOpen={() => setOpen(false)}>
     <div ref={shellRef} onKeyDown={handleKeyDown} role={open ? "dialog" : undefined} aria-modal={open || undefined} aria-label={open ? "Site navigation" : undefined}>
       <SiteHeader open={open} scrolled={scrolled || pathname !== "/"} onToggle={() => setOpen((value) => !value)} onClose={closeMenu} toggleRef={toggleRef} />
       <NavigationPanel open={open} onClose={closeMenu} />
       <div inert={open}>{children}</div>
     </div>
+    </ContactDialog>
   );
 }

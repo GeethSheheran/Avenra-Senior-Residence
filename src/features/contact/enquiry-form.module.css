@@ -15,3 +15,8 @@
 .options li:last-child { border-bottom: 0; }
 .options li[data-active="true"] { background: var(--cream); }
 .options li[aria-selected="true"] { background: var(--forest); color: white; }
+
+@media (max-width: 800px) {
+  .form input, .form textarea, .form .selectTrigger { font-size: 16px; min-height: 48px; }
+  .options li { min-height: 48px; }
+}

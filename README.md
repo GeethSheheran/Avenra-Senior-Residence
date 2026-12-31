@@ -70,3 +70,47 @@ The contact page has an accessible enquiry preparation form that validates and c
 ## Care and services
 
 The third home section renders all 12 supplied services from `src/features/services/content.ts`. The section and reusable card components live in `src/features/services/components/`, with styles in `services.module.css`. It uses three columns on desktop, two on tablet, and one on mobile, with sentence-case Raquel section headings and Google Sans service titles and body copy. Illustrative Unsplash photographs are hosted locally in `public/images/services/`; photographer credits and source links are recorded in `credits.json` in that folder. These are stock images, not photographs of Avenra residents or facilities. The navigation links to `/services`.
+
+## Service pages and search structure
+
+The services overview at `/services` links to 12 detailed pages at `/services/[slug]`.
+The slugs use the existing service IDs, so existing `/services#service-id` links still
+work. Homepage service summaries, rotating previews, the overview cards, related
+services, breadcrumbs, and the footer link to the detailed pages. Each detail page
+is generated at build time, has a descriptive H1, unique introduction and planning
+content, service-specific questions, and links to relevant care options. Unknown
+service slugs return 404.
+
+- Service summaries and stable slugs: `src/features/services/content.ts`.
+- Detailed copy, questions, and related services: `src/features/services/service-details.ts`.
+- Shared detail layout: `src/app/(interior)/services/[slug]/page.tsx`.
+- Canonical origin: `https://avenraseniorcareresidence.com` in `src/config/site.ts`.
+- Metadata helper: `src/lib/seo.ts` supplies self-referencing canonicals, page titles,
+  descriptions, Open Graph, and Twitter cards. Changing the origin requires a rebuild.
+- `/sitemap.xml` lists the four main routes and all 12 service pages in production.
+  No artificial last-modified dates are emitted.
+- `/robots.txt` permits crawling and advertises the production sitemap. Development,
+  Vercel previews, and deployments with `SITE_NOINDEX=true` have a `noindex` meta tag
+  and an empty sitemap. Crawling remains allowed so crawlers can read the noindex tag.
+- Organization and WebSite JSON-LD live in the root layout. Detail pages include
+  Service and BreadcrumbList data matching their visible content. No invented
+  addresses, ratings, prices, staff qualifications, or medical credentials are added.
+
+Before public launch, replace the sample contact details in `src/config/site.ts` with
+verified information, review the service copy with Avenra, confirm licensed imagery,
+and configure hosting to redirect HTTP and the alternate www hostname to the canonical
+HTTPS hostname. After deployment, submit the sitemap in Google Search Console and
+inspect a representative service URL. Structured data and a sitemap help describe and
+discover the site; they do not guarantee indexing, rankings, or rich results.
+
+References: [Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide),
+[URL structure](https://developers.google.com/search/docs/crawling-indexing/url-structure),
+[sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+
+### Verify SEO output
+
+Run `npm run build -- --webpack`, then `npm run check:seo`. The check reads the actual
+production HTML and verifies all 16 public routes, unique titles and descriptions,
+canonicals, one H1 per page, service breadcrumbs and structured data, internal links,
+sitemap coverage, and the unknown-service fallback. Run it against an indexable
+production build (without `SITE_NOINDEX=true`).

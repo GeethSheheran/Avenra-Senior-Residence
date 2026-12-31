@@ -1,5 +1,6 @@
 export const siteConfig = {
   name: "Avenra Senior Residence",
+  url: "https://avenraseniorcareresidence.com",
   logo: { src: "/images/footerSVG.svg", width: 904, height: 545 },
   contactUrl: "/contact",
 };

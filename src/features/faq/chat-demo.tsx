@@ -14,7 +14,7 @@ function subscribeMotion(callback: () => void) {
 }
 const getReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function ChatDemo() {
+export function ChatDemo({ phone = false }: { phone?: boolean }) {
   const [messages, setMessages] = useState<Message[]>([greeting]);
   const [demoInput, setDemoInput] = useState("");
   const [visible, setVisible] = useState(false);
@@ -42,28 +42,33 @@ export function ChatDemo() {
       if (questionIndex === 0) setMessages([greeting]);
       setTyping(false);
       const question = demoQuestions[questionIndex];
+      function sendQuestion() {
+        setMessages((current) => [...current, { role: "user", text: question }]);
+        setDemoInput("");
+        setTyping(true);
+        later(() => {
+          setMessages((current) => [...current, { role: "assistant", text: getDemoReply(question) }]);
+          setTyping(false);
+          questionIndex = (questionIndex + 1) % demoQuestions.length;
+          later(startQuestion, questionIndex === 0 ? 6000 : 4000);
+        }, 1800);
+      }
+      if (phone) {
+        sendQuestion();
+        return;
+      }
       let character = 0;
       function typeCharacter() {
         character++;
         setDemoInput(question.slice(0, character));
         if (character < question.length) later(typeCharacter, 55);
-        else later(() => {
-          setMessages((current) => [...current, { role: "user", text: question }]);
-          setDemoInput("");
-          setTyping(true);
-          later(() => {
-            setMessages((current) => [...current, { role: "assistant", text: getDemoReply(question) }]);
-            setTyping(false);
-            questionIndex = (questionIndex + 1) % demoQuestions.length;
-            later(startQuestion, questionIndex === 0 ? 6000 : 4000);
-          }, 1200);
-        }, 650);
+        else later(sendQuestion, 650);
       }
       typeCharacter();
     }
     later(startQuestion, 1500);
     return () => { cancelled = true; clearTimeout(timer); };
-  }, [running, visible]);
+  }, [running, visible, phone]);
 
   useEffect(() => {
     const log = logRef.current;
@@ -71,10 +76,10 @@ export function ChatDemo() {
   }, [messages, typing, reducedMotion]);
 
   return (
-    <div ref={panelRef} className={styles.chat} aria-labelledby="chat-heading">
+    <div ref={panelRef} className={`${styles.chat} ${phone ? styles.phoneChat : ""}`} aria-labelledby="chat-heading">
       <div className={styles.chatHeader}>
         <Image src="/images/services/companionship.jpg" alt="" width={52} height={52} className={styles.avatar} />
-        <div><h3 id="chat-heading">Avenra guide</h3><p><span className={styles.statusDot} />Online</p></div>
+        <div><h3 id="chat-heading">Avenra guide</h3><p><span className={styles.statusDot} />{phone ? "Conversation preview" : "Online"}</p></div>
       </div>
       <div ref={logRef} className={styles.messages} role="log" aria-label="Conversation with Avenra demo" aria-live={running ? "off" : "polite"} tabIndex={0}>
         {messages.map((message, index) => (
@@ -83,9 +88,9 @@ export function ChatDemo() {
             <p>{message.text}</p>
           </div>
         ))}
-        {typing && <div className={styles.typing} role="status">Avenra guide is typing<span aria-hidden="true"> …</span></div>}
+        {typing && <div className={styles.typing} role="status" aria-label="Avenra guide is typing"><span className={styles.typingDot} aria-hidden="true" /><span className={styles.typingDot} aria-hidden="true" /><span className={styles.typingDot} aria-hidden="true" /></div>}
       </div>
-      <div className={styles.composer}>
+      {!phone && <div className={styles.composer}>
         <div className={styles.inputRow}>
           <label htmlFor="avenra-chat-message" className={styles.srOnly}>Your message</label>
           <input id="avenra-chat-message" value={demoInput} disabled placeholder="Ask us a question…" aria-label="Automatic chat demonstration" />
@@ -93,7 +98,7 @@ export function ChatDemo() {
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         </div>
-      </div>
+      </div>}
     </div>
   );
 }

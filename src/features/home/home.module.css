@@ -1,13 +1,14 @@
+:global([data-home-intro="true"]) .hero { --hero-background-delay: 6.8s; --hero-title-delay: 8.25s; --hero-footer-delay: 7.1s; }
 .hero { height: 100svh; min-height: 560px; position: relative; overflow: hidden; isolation: isolate; }
 .hero-background, .hero-shade { position: absolute; inset: 0; }
-.hero-background { transform: scale(1.3); filter: blur(20px); animation: focus-landscape 2.6s 6.8s var(--ease) forwards; }
+.hero-background { transform: scale(1.3); filter: blur(20px); animation: focus-landscape 2.6s var(--hero-background-delay, 0s) var(--ease) forwards; }
 .hero-background video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hero-shade { background: rgb(19 16 13 / 70%); }
-.hero-title { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; animation: title-focus 1.8s 8.25s var(--ease) both; }
+.hero-title { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; animation: title-focus 1.8s var(--hero-title-delay, .45s) var(--ease) both; }
 .hero-title h1 { position: relative; margin: -2vw 0 0; font-weight: 400; line-height: 1; }
-.title-aya { display: block; padding: 0vw; font-family: Raquel, sans-serif; font-size: 20vw; color: transparent; background: white 0 0 / 120% 100%; background-clip: text; -webkit-background-clip: text; animation: title-slide 2s 8.25s var(--ease) both; }
+.title-aya { display: block; padding: 0vw; font-family: Raquel, sans-serif; font-size: 20vw; color: transparent; background: white 0 0 / 120% 100%; background-clip: text; -webkit-background-clip: text; animation: title-slide 2s var(--hero-title-delay, .45s) var(--ease) both; }
   .title-sophia { font-family: Kapakana, Georgia, serif; font-size: 11vw; white-space: nowrap; font-weight: 400; position: absolute; bottom: -14%; left: 50%; transform: translateX(-50%); color: white; }
-.hero-footer { position: absolute; bottom: 5.8vh; left: 3.78vw; right: 3.78vw; display: flex; justify-content: space-between; align-items: center; font-size: clamp(12px, 1.4vw, 25px); animation: footer-enter 1.5s 7.1s var(--ease) both; }
+.hero-footer { position: absolute; bottom: 5.8vh; left: 3.78vw; right: 3.78vw; display: flex; justify-content: space-between; align-items: center; font-size: clamp(12px, 1.4vw, 25px); animation: footer-enter 1.5s var(--hero-footer-delay, .3s) var(--ease) both; }
   .hero-footer p { color: white; max-width: 25.5vw; margin: 0; text-transform: uppercase; }
 .scroll-link { display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: .06em; }
 .arrow-circle { border: 1px solid #ffffff66; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; transition: background .25s; }

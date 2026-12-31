@@ -1,7 +1,8 @@
 .section { padding: clamp(64px, 7vw, 112px) 5.5vw; background: var(--cream); color: var(--forest); scroll-margin-top: var(--header-height); }
+.section[data-background="white"] { background: white; }
 .layout { max-width: 1680px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: 8%; align-items: stretch; }
 .introduction { display: flex; flex-direction: column; }
-.introduction h2 { margin: 0 0 28px; font-size: clamp(36px, 4vw, 58px); line-height: 1.2; text-wrap: balance; }
+.introduction :is(h1, h2) { margin: 0 0 28px; font-size: var(--section-heading-size); line-height: var(--section-heading-leading); text-wrap: balance; }
 .details { display: grid; margin: 0 0 32px; border-top: 1px solid rgb(23 42 66 / 18%); }
 .contactRow { position: relative; padding: 20px 36px 20px 0; border-bottom: 1px solid rgb(23 42 66 / 18%); transition: background .25s var(--ease); }
 .contactRow:hover { background: rgb(191 167 122 / 10%); }
@@ -24,3 +25,5 @@
   .layout { grid-template-columns: 1fr; gap: 28px; }
   .location { min-height: 220px; }
 }
+
+@media (max-width: 800px) { .introduction :is(h1, h2) { text-align: center; } }
