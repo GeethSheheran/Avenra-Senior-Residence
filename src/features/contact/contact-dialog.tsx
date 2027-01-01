@@ -21,13 +21,18 @@ export function ContactDialog({ children, onOpen }: { children: ReactNode; onOpe
 
   function openContact(event: MouseEvent<HTMLDivElement>) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
-    if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
-    const url = new URL(link.href, window.location.href);
-    if (url.origin !== window.location.origin || url.pathname !== "/contact") return;
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const trigger = target.closest<HTMLElement>("[data-contact-trigger]");
+    const link = target.closest<HTMLAnchorElement>("a[href]");
+    if (!trigger) {
+      if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin || url.pathname !== "/contact") return;
+    }
     event.preventDefault();
     event.stopPropagation();
-    opener.current = link;
+    opener.current = trigger ?? link;
     onOpen();
     setClosing(false);
     setActive(true);

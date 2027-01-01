@@ -1,5 +1,8 @@
-export const heroIntroduction =
-  "Welcome to Avenra Senior Residence, a place to feel at home, stay connected, and embrace every day.";
+export const heroIntroductionLines = [
+  "Welcome to Avenra Senior Residence,",
+  "a place to feel at home, stay connected,",
+  "and embrace every day.",
+];
 
 export const photographs = [
   { src: "/images/room.webp", label: "Rest", alt: "Sunlit guest room with twin beds and exposed wooden beams" },

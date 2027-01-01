@@ -51,7 +51,8 @@
   .title-aya { font-size: 23vw; }
   .title-sophia { font-size: 12vw; }
   .hero-footer { left: 6vw; right: 6vw; bottom: 5vh; flex-direction: column-reverse; gap: 28px; text-align: center; font-size: 12px; }
-  .hero-footer p { max-width: 310px; }
+  .hero-footer p { width: 100%; max-width: none; font-size: clamp(11px, 3.2vw, 18px); line-height: 1.7; }
+  .hero-footer p span { display: block; }
   .scroll-link { gap: 14px; }
   .arrow-circle { width: 44px; height: 44px; }
   .arrow-circle svg { width: 20px; }

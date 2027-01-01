@@ -7,7 +7,7 @@ import { OutlineLink } from "@/components/ui/outline-button";
 import { StructuredData } from "@/components/seo/structured-data";
 import { absoluteUrl, pageMetadata, siteUrl } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
-import buttonStyles from "@/components/ui/outline-button.module.css";
+import { ServiceCarousel } from "@/features/services/components/service-carousel";
 import styles from "@/features/services/service-detail.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -76,7 +76,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
       <section className={styles.section} aria-labelledby="related-title">
         <div className={styles.relatedHeading}><h2 id="related-title" className="section-heading">Related care and support</h2><OutlineLink href="/services">View all services</OutlineLink></div>
-        <div className={styles.relatedGrid}>{related.map((item) => <Link key={item.id} href={serviceHref(item.id)} className={styles.relatedCard}><div className={styles.relatedImage}><Image src={item.image} alt="" fill sizes="(max-width: 800px) 86vw, 28vw" /></div><div className={styles.relatedCopy}><h3>{item.title}</h3><p>{item.description}</p><span className={`${buttonStyles.button} ${styles.textLink}`}>Explore this service <span aria-hidden="true">↗</span></span></div></Link>)}</div>
+        <ServiceCarousel key={service.id} services={related} contained />
       </section>
     </div>
     <section className={styles.contact} aria-labelledby="contact-title"><h2 id="contact-title" className="section-heading">Let’s talk about your needs</h2><p>Tell us about the support you are looking for and what matters to your family.</p><OutlineLink href="/contact">Contact Avenra</OutlineLink></section>

@@ -1,5 +1,5 @@
 import { ArrowDown } from "@/components/ui/icons";
-import { heroIntroduction } from "../content";
+import { heroIntroductionLines } from "../content";
 import { HeroVideo } from "./hero-video";
 import styles from "../home.module.css";
 
@@ -15,7 +15,7 @@ export function HeroSection() {
           <div className={styles["hero-title"]}><h1><span className={styles["title-aya"]}>AVENRA</span><span className={styles["title-sophia"]}>Senior Residence</span></h1></div>
           <div className={styles["hero-footer"]}>
             <a className={styles["scroll-link"]} href="#discover"><span className={styles["arrow-circle"]}><ArrowDown /></span><span>SCROLL DOWN</span></a>
-            <p>{heroIntroduction}</p>
+            <p>{heroIntroductionLines.map((line, index) => <span key={line}>{index > 0 ? " " : ""}{line}</span>)}</p>
           </div>
         </section>
   );

@@ -75,11 +75,17 @@ function GalleryViewer({ initial, onClose }: { initial: number; onClose: () => v
   );
 }
 
+function galleryImageSizes(index: number) {
+  const mobileWidth = index === 0 ? 86 : index === 1 || index === 4 ? 29 : index === 2 || index === 3 ? 58 : 43;
+  return `(max-width: 800px) ${mobileWidth}vw, 40vw`;
+}
+
 export function GallerySection() {
   const [selected, setSelected] = useState<number | null>(null);
   const [slots, setSlots] = useState(() => Array.from({ length: 9 }, (_, current) => ({ current, previous: current })));
   const [paused, setPaused] = useState(false);
   const grid = useRef<HTMLDivElement>(null);
+  const nextSlot = useRef(0);
 
   useEffect(() => {
     if (selected !== null || paused) return;
@@ -90,7 +96,8 @@ export function GallerySection() {
       if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
       const available = photos.map((_, index) => index).filter((index) => !slots.some((slot) => slot.current === index));
       const next = available[Math.floor(Math.random() * available.length)];
-      const position = Math.floor(Math.random() * slots.length);
+      const position = nextSlot.current % slots.length;
+      nextSlot.current = (position + 1) % slots.length;
       setSlots(slots.map((slot, index) => index === position ? { previous: slot.current, current: next } : slot));
     }, 3000);
     return () => window.clearInterval(timer);
@@ -108,8 +115,8 @@ export function GallerySection() {
         <div ref={grid} className={styles.grid}>
           {slots.map((slot, index) => (
             <button type="button" className={styles.tile} key={index} onClick={() => setSelected(slot.current)} aria-label={`View ${photos[slot.current].alt.toLowerCase()}`} aria-haspopup="dialog">
-              <Image src={photos[slot.previous].src} alt="" aria-hidden="true" fill sizes="(max-width: 600px) 86vw, (max-width: 800px) 43vw, 40vw" />
-              <Image key={slot.current} className={styles.incoming} src={photos[slot.current].src} alt={photos[slot.current].alt} fill sizes="(max-width: 600px) 86vw, (max-width: 800px) 43vw, 40vw"
+              <Image src={photos[slot.previous].src} alt="" aria-hidden="true" fill sizes={galleryImageSizes(index)} />
+              <Image key={slot.current} className={styles.incoming} src={photos[slot.current].src} alt={photos[slot.current].alt} fill sizes={galleryImageSizes(index)}
                 onLoad={(event) => { event.currentTarget.dataset.loaded = "true"; }} />
               <span className={styles.zoom} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></svg></span>
             </button>

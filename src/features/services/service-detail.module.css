@@ -8,7 +8,7 @@
 .hero h1 { font-family: Raquel, serif; font-size: clamp(44px, 4.7vw, 76px); font-weight: 400; line-height: 1.06; margin: 0 0 28px; }
 .lead { max-width: 54ch; margin: 0 0 32px; }
 .heroImage { position: relative; min-height: 480px; aspect-ratio: 1.1; overflow: hidden; border-radius: 32px 0 32px 0; }
-.heroImage img, .relatedImage img { object-fit: cover; }
+.heroImage img { object-fit: cover; }
 .contents { display: flex; flex-wrap: wrap; gap: 16px 32px; padding: 22px 0; border-block: 1px solid #bfa77a70; font-size: 14px; }
 .section, .overview, .planning { padding-block: 64px; scroll-margin-top: calc(var(--header-height) + 20px); }
 .section h2, .overview h2, .planning h2 { margin: 0 0 32px; }
@@ -17,8 +17,8 @@
 .supportGrid, .relatedGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .supportCard { border: 1px solid var(--gold); border-radius: 24px 0 24px 0; padding: 30px; }
 .number { color: #806d4a; font-size: 13px; }
-.supportCard h3, .relatedCard h3 { font-size: 25px; line-height: 1.25; margin: 20px 0 16px; }
-.supportCard p, .relatedCard p { margin: 0; }
+.supportCard h3 { font-size: 25px; line-height: 1.25; margin: 20px 0 16px; }
+.supportCard p { margin: 0; }
 .planning { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; }
 .planning p { max-width: 52ch; }
 .planning ol { margin: 0; padding-left: 24px; }
@@ -28,20 +28,9 @@
 .faq summary { cursor: pointer; font-family: var(--font-heading); font-weight: 300; font-size: 22px; line-height: 1.4; }
 .faq summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
 .faq p { max-width: 75ch; margin: 18px 0 0; }
-.relatedCard { overflow: hidden; border: 1px solid var(--gold); border-radius: 24px 0 24px 0; }
-.relatedImage { position: relative; aspect-ratio: 8 / 5; overflow: hidden; }
-.relatedCopy { padding: 24px; }
-.relatedCopy h3 { margin-top: 0; }
-.textLink { width: 100%; margin-top: 24px; gap: 12px; }
-.textLink span { transition: transform .3s var(--ease); }
-.relatedCard:hover .textLink, .relatedCard:focus-visible .textLink { background: var(--forest); color: white; border-radius: 0 22px 0 22px; }
-.relatedCard:hover .textLink span { transform: translate(3px, -3px); }
 .relatedHeading { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 32px; }
 .relatedHeading h2 { margin: 0; }
 .relatedHeading > a { flex-shrink: 0; }
-.relatedCard { display: flex; flex-direction: column; }
-.relatedCopy { display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
-.relatedCopy p { flex: 1; }
 .detailPage { position: relative; isolation: isolate; background: white; }
 .heroPanel { position: sticky; top: var(--header-height); z-index: 0; }
 .bodyPanel { position: relative; z-index: 1; background: white; }
